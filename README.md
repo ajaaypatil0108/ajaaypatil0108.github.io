@@ -14,7 +14,7 @@ I'm Ajay Patil, an MS Finance (STEM) graduate of The University of Texas at Dall
   - **DFW Rental Underwriting Model:** asks "should you buy a Dallas–Fort Worth house to rent out?" using live Zillow data (updated monthly). With a 7% mortgage, the answer is no. ([project repo](https://github.com/ajaaypatil0108/dfw-rental-underwriting))
   - **Spotify Premium Mini** marketing strategy, **Swiggy** product strategy, and a **portfolio-management survey** of retail investors.
 - **Try my models:** two small tools you can play with on the page:
-  - The Chipotle model.
+  - "How much could Chipotle earn in 2027?": pick a starting point, move three sliders (new restaurants, sales per restaurant, running costs) and read, in plain words, what happens to profit.
   - "Should I buy this house to rent out?": a 4-step story with three sliders (house price, loan rate, monthly rent) that shows, in plain words, whether the house would be worth buying.
 - **Skills and activities.**
 

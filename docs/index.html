@@ -447,17 +447,10 @@ nav ul{margin-left:auto}
 .tabs button[aria-selected="true"]{background:var(--bg);color:var(--text);box-shadow:0 2px 10px -4px rgba(0,0,0,.5)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:13px;background:var(--surf2);border:1px solid var(--line)}
 .seg button{--sc:#F5A524;border:1px solid transparent;background:none;color:var(--muted);font:700 14px/1 Inter,system-ui,sans-serif;padding:11px 8px;border-radius:9px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.seg button small{display:block;margin-top:5px;font-size:11.5px;font-weight:500;color:var(--muted)}
 .seg button[data-s="bear"]{--sc:#E5484D}
 .seg button[data-s="bull"]{--sc:#3DBE8B}
 .seg button[aria-pressed="true"]{color:var(--text);background:color-mix(in srgb,var(--sc) 20%,var(--surf));border-color:color-mix(in srgb,var(--sc) 55%,transparent)}
-.lkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:560px){.lkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lkpi{background:var(--surf2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
-.lkpi b{display:block;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
-.lkpi span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.3}
-.lkpi em{display:block;font-style:normal;font-size:11.5px;font-weight:700;margin-top:4px;min-height:1.2em;font-variant-numeric:tabular-nums}
-.lkpi em.up{color:var(--green)}
-.lkpi em.dn{color:#F07178}
 .chart-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .mchips{display:flex;flex-wrap:wrap;gap:6px}
 .mchips button{border:1px solid var(--line);background:var(--surf2);color:var(--muted);font:600 12.5px/1 Inter,system-ui,sans-serif;padding:7px 10px;border-radius:8px;cursor:pointer;transition:color .2s,border-color .2s}
@@ -474,8 +467,6 @@ nav ul{margin-left:auto}
 .bar.act{background:color-mix(in srgb,var(--text) 18%,transparent)}
 .bar.fc{background:linear-gradient(180deg,var(--sc,#F5A524),color-mix(in srgb,var(--sc,#F5A524) 35%,transparent))}
 .bx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
-.drivers{display:flex;flex-wrap:wrap;gap:6px}
-.drivers .chip b{color:var(--text);font-weight:700}
 .wf{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;height:210px;border-bottom:1px solid var(--line)}
 .wcol{position:relative;height:100%;border:0;background:none;padding:0;cursor:default;border-radius:8px;font:inherit;color:inherit}
 .wcol:hover,.wcol:focus-visible,.wcol.on{background:color-mix(in srgb,var(--text) 5%,transparent)}
@@ -506,6 +497,10 @@ nav ul{margin-left:auto}
 .story p{margin:0;font-size:14.5px;line-height:1.55;color:var(--text2)}
 .story p strong{color:var(--text)}
 .mlist{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--text2)}
+#lab-cmg .story>li>b{color:color-mix(in srgb,var(--c) 72%,var(--text))}
+#lab-cmg .sl input{accent-color:#FF7A6B}
+:root[data-theme="light"] #lab-cmg .sl input{accent-color:#C92A22}
+:root[data-theme="light"] #lab-cmg .mlist .out,:root[data-theme="light"] #lab-cmg .story .mres.neg{color:#C2262E}
 .mlist .in{color:var(--green);font-weight:700}.mlist .out{color:#F07178;font-weight:600}
 .mlist .sep{grid-column:1/-1;border-top:1px dashed var(--line2);margin:4px 0 0}
 .story p.mres{margin-top:6px;font-weight:700}.story p.mres.neg{color:#F07178}.story p.mres.pos{color:var(--green)}
@@ -590,7 +585,7 @@ nav ul{margin-left:auto}
 :root[data-theme="light"] .g-bar.utd{background:linear-gradient(90deg,#1F9E6E,#3DBE8B);box-shadow:none}
 :root[data-theme="light"] .g-bar.prog{box-shadow:none}
 :root[data-theme="light"] .tabs button[aria-selected="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-:root[data-theme="light"] .lkpi em.dn,:root[data-theme="light"] .irr.neg b,:root[data-theme="light"] .verdict.neg{color:#C2262E}
+:root[data-theme="light"] .irr.neg b,:root[data-theme="light"] .verdict.neg{color:#C2262E}
 :root[data-theme="light"] .hm-c{color:#1B1815}
 :root[data-theme="light"] .rec::after{opacity:.18}
 :root[data-theme="light"] .g-tip,:root[data-theme="light"] .toast{box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
@@ -968,47 +963,73 @@ nav ul{margin-left:auto}
       <article class="card lab" id="lab-cmg" style="--c:#E5372E">
         <div class="lab-head">
           <div>
-            <h3>Chipotle 3-statement model</h3>
-            <p>Flip the scenario and the whole forecast re-runs, like the switch cell in my Excel model.</p>
+            <h3>How much could Chipotle earn in 2027?</h3>
+            <p>Pick a starting point, move the 3 sliders, then read the story from top to bottom.</p>
           </div>
           <div class="tabs" role="tablist" aria-label="Chipotle views">
-            <button type="button" role="tab" id="cmg-tab-s" aria-controls="cmg-p-s" aria-selected="true">Scenarios</button>
-            <button type="button" role="tab" id="cmg-tab-v" aria-controls="cmg-p-v" aria-selected="false" tabindex="-1">FY2025 variance</button>
+            <button type="button" role="tab" id="cmg-tab-s" aria-controls="cmg-p-s" aria-selected="true">2027 forecast</button>
+            <button type="button" role="tab" id="cmg-tab-v" aria-controls="cmg-p-v" aria-selected="false" tabindex="-1">Why 2025 fell short</button>
           </div>
         </div>
 
         <div class="lab-panel" role="tabpanel" id="cmg-p-s" aria-labelledby="cmg-tab-s">
-          <div class="seg" role="group" aria-label="Scenario">
-            <button type="button" data-s="bear" aria-pressed="false">Bear</button>
-            <button type="button" data-s="base" aria-pressed="true">Base</button>
-            <button type="button" data-s="bull" aria-pressed="false">Bull</button>
+          <div class="seg" role="group" aria-label="Starting point">
+            <button type="button" data-s="bear" aria-pressed="false">Tough years<small>Bear case</small></button>
+            <button type="button" data-s="base" aria-pressed="true">Expected<small>Base case</small></button>
+            <button type="button" data-s="bull" aria-pressed="false">Strong years<small>Bull case</small></button>
           </div>
-          <div class="lkpis" aria-live="polite">
-            <div class="lkpi"><b data-k="rev">$14.38B</b><span>2027E revenue</span><em data-d="rev"></em></div>
-            <div class="lkpi"><b data-k="ni">$1.75B</b><span>2027E net income</span><em data-d="ni"></em></div>
-            <div class="lkpi"><b data-k="om">15.9%</b><span>2027E operating margin</span><em data-d="om"></em></div>
-            <div class="lkpi"><b data-k="units">4,721</b><span>Restaurants, end of 2027</span><em data-d="units"></em></div>
+
+          <div class="sliders">
+            <label class="sl">
+              <span class="sl-top"><span>New restaurants opened in 2026 and 2027</span><output id="cmg-o1">705</output></span>
+              <input type="range" id="cmg-r1" min="300" max="1000" step="5" value="705" aria-label="New restaurants opened in 2026 and 2027">
+              <small class="sl-hint">Chipotle opened 334 in 2025 alone</small>
+            </label>
+            <label class="sl">
+              <span class="sl-top"><span>Sales at an average restaurant by 2027</span><output id="cmg-o2">+3%</output></span>
+              <input type="range" id="cmg-r2" min="-15" max="20" step="any" value="3" aria-label="Change in sales at an average restaurant by 2027">
+              <small class="sl-hint">Compared with 2025, when one restaurant sold about $3.07M</small>
+            </label>
+            <label class="sl">
+              <span class="sl-top"><span>Running costs out of every $100 of sales</span><output id="cmg-o3">$83.50</output></span>
+              <input type="range" id="cmg-r3" min="78" max="90" step="0.1" value="83.5" aria-label="Running costs out of every $100 of sales">
+              <small class="sl-hint">Food, staff, rent and so on. It was about $83 in 2025</small>
+            </label>
           </div>
+
+          <ol class="story">
+            <li><b>1 · Where Chipotle was in 2025</b><p>It had <strong>4,042</strong> restaurants and sold <strong>$11.93B</strong> of food and drinks. After paying every cost and tax, it kept <strong>$1.54B</strong> as profit.</p></li>
+            <li><b>2 · What changes by 2027</b><p id="cmg-s2"></p></li>
+            <li><b>3 · Where each $100 of sales goes in 2027</b><div class="mlist" id="cmg-s3"></div><p class="mres pos" id="cmg-s3r"></p></li>
+            <li><b>4 · The answer</b><p id="cmg-s4"></p>
+              <div class="irr-row">
+                <div class="irr ok"><b id="cmg-ni">$1.75B</b><span>Profit in 2027 (net income)</span></div>
+                <div class="verdict ok" id="cmg-verdict" aria-live="polite">14% more profit than in 2025</div>
+              </div>
+            </li>
+          </ol>
+
           <div class="chart-top">
-            <div class="mchips" role="group" aria-label="Chart metric">
-              <button type="button" data-m="rev" aria-pressed="true">Revenue</button>
-              <button type="button" data-m="ni" aria-pressed="false">Net income</button>
-              <button type="button" data-m="fcf" aria-pressed="false">Free cash flow</button>
+            <div class="mchips" role="group" aria-label="What the chart shows">
+              <button type="button" data-m="rev" aria-pressed="true">Sales</button>
+              <button type="button" data-m="ni" aria-pressed="false">Profit</button>
+              <button type="button" data-m="fcf" aria-pressed="false">Spare cash</button>
             </div>
-            <span class="key"><i class="k-act"></i>Actual <i class="k-fc"></i>Forecast</span>
+            <span class="key"><i class="k-act"></i>Real <i class="k-fc"></i>Estimate</span>
           </div>
-          <div class="bars" id="cmg-bars" role="img" aria-label="Chipotle revenue, 2023 to 2027"></div>
-          <div class="drivers" id="cmg-drivers"></div>
+          <p class="lab-foot" id="cmg-mnote"></p>
+          <div class="bars" id="cmg-bars" role="img" aria-label="Chipotle sales, 2023 to 2027"></div>
+          <p class="lab-foot" id="cmg-kept"></p>
         </div>
 
         <div class="lab-panel" role="tabpanel" id="cmg-p-v" aria-labelledby="cmg-tab-v" hidden>
-          <p class="lab-lede">FY2025 revenue came in <b>$828M (6.5%)</b> below a budget built from management’s guidance. Hover or tap a bar to see where the gap came from.</p>
+          <p class="lab-lede">I set a 2025 sales target using the forecast Chipotle gave in February 2025. Actual sales came in <b>$828M (6.5%)</b> lower. Tap each bar to see why.</p>
           <div class="wf" id="cmg-wf"></div>
           <div class="wf-x" id="cmg-wfx"></div>
-          <p class="wf-note" id="cmg-wfnote" aria-live="polite">Openings were on plan (334 vs. 330). Almost the entire miss came from lower sales per restaurant.</p>
-          <p class="lab-foot">Axis starts at $11.0B so the smaller effects are visible. $ in millions.</p>
+          <p class="wf-note" id="cmg-wfnote" aria-live="polite">Chipotle opened as many restaurants as planned. The problem was that each restaurant sold less than expected.</p>
+          <p class="lab-foot">The chart starts at $11B, not zero, so the small bars are easy to see. In finance this is called a budget-vs-actual variance analysis.</p>
         </div>
-        <p class="lab-foot">From the model’s Dashboard and Variance tabs, recalculated under each scenario. <a href="https://ajaaypatil0108.github.io/chipotle-fpa-model/" target="_blank" rel="noopener">Open the case study</a></p>
+        <p class="lab-foot">Same math as my Excel three-statement model. These are my own estimates, not Chipotle’s. <a href="https://ajaaypatil0108.github.io/chipotle-fpa-model/" target="_blank" rel="noopener">Open the case study</a></p>
       </article>
 
       <article class="card lab" id="lab-dfw" style="--c:#2EC4A6">
@@ -1454,8 +1475,6 @@ nav ul{margin-left:auto}
     (function step(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); })(performance.now());
   }
   var fmtB = function(v){ return '$' + (v / 1e6).toFixed(2) + 'B'; };            // $000 -> $B
-  var fmtB1 = function(v){ return '$' + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2) + 'B'; };
-  var fmtPct1 = function(v){ return (v * 100).toFixed(1) + '%'; };
   var fmtInt = function(v){ return Math.round(v).toLocaleString('en-US'); };
   function sign(v){ return v > 0 ? '+' : (v < 0 ? '−' : ''); }
 
@@ -1505,23 +1524,44 @@ nav ul{margin-left:auto}
     });
   }
 
-  /* ---------- Chipotle: scenario switch ---------- */
+  /* ---------- Chipotle: 2027 story calculator (same math as the Excel model, $000) ---------- */
+  // Each case holds the Assumptions tab: o/x = openings/closures and g = per-restaurant growth for 2026 and 2027.
   var CMG = {
-    years: ['2023A','2024A','2025A','2026E','2027E'],
+    years: ['2023','2024','2025','2026','2027'],
     color: {bear:'#E5484D', base:'#F5A524', bull:'#3DBE8B'},
-    s: {
-      base: {rev:[9871649,11313853,11925601,12920425,14381725], ni:[1228737,1534110,1535761,1573098,1752812], fcf:[1222746,1511473,1447590,1319413,1542345], om:0.1594, units:4721,
-             drv:['Openings <b>345</b> in 2026, <b>360</b> in 2027','Comparable growth <b>0%</b>, then <b>+3%</b>','Food + labor <b>54.9%</b> of revenue','Buybacks <b>$1.3B</b> a year']},
-      bull: {rev:[9871649,11313853,11925601,13368126,15298392], ni:[1228737,1534110,1535761,1807174,2069979], fcf:[1222746,1511473,1447590,1525418,1839007], om:0.1768, units:4802,
-             drv:['Openings <b>380</b> in 2026, <b>400</b> in 2027','Comparable growth <b>+3%</b>, then <b>+5%</b>','Food + labor <b>54.1%</b> of revenue','Buybacks <b>$1.5B</b> a year']},
-      bear: {rev:[9871649,11313853,11925601,12455375,13304199], ni:[1228737,1534110,1535761,1280803,1370518], fcf:[1222746,1511473,1447590,1063855,1178498], om:0.1349, units:4612,
-             drv:['Openings <b>300</b> in 2026, <b>310</b> in 2027','Comparable growth <b>−3%</b>, then <b>0%</b>','Food + labor <b>56.1%</b> of revenue','Buybacks <b>$1.0B</b> a year']}
+    label: {bear:'Tough years', base:'Expected', bull:'Strong years'},
+    act: {rev:[9871649,11313853,11925601], ni:[1228737,1534110,1535761], fcf:[1222746,1511473,1447590]},
+    c: {
+      base: {o:[345,360], x:13, g:[0,0.03],     food:0.297, labor:0.252, rent:0.053, other:0.147, ga:0.056, pre:145, imp:28000, y:0.035, tax:0.25,  cap:1500, corp:290000, buy:1300000},
+      bull: {o:[380,400], x:10, g:[0.03,0.05],  food:0.293, labor:0.248, rent:0.051, other:0.143, ga:0.053, pre:140, imp:24000, y:0.038, tax:0.248, cap:1500, corp:300000, buy:1500000},
+      bear: {o:[300,310], x:20, g:[-0.03,0],    food:0.303, labor:0.258, rent:0.056, other:0.152, ga:0.06,  pre:150, imp:34000, y:0.03,  tax:0.253, cap:1550, corp:270000, buy:1000000}
     },
-    names: {rev:'revenue', ni:'net income', fcf:'free cash flow'}
+    note: {rev:'Everything customers paid Chipotle in the year.', ni:'What is left after every cost and tax (net income).', fcf:'Cash left after running the business and building restaurants (free cash flow).'}
   };
+  var DA = 0.03;                                                                  // depreciation, 3% of sales in every case
+  function cmgStart(c){ return {open: c.o[0] + c.o[1], grow: ((1 + c.g[0]) * (1 + c.g[1]) - 1) * 100, cost: (c.food + c.labor + c.rent + c.other + c.ga + DA) * 100}; }
+  function cmgRun(c, open, grow, cost){
+    var s0 = cmgStart(c), o1 = Math.round(open * c.o[0] / s0.open), o = [o1, open - o1];
+    var k = Math.sqrt((1 + grow / 100) / (1 + s0.grow / 100)), g = [(1 + c.g[0]) * k - 1, (1 + c.g[1]) * k - 1];
+    var q = (cost / 100 - DA) / (s0.cost / 100 - DA);                             // cost slider scales every running cost except depreciation
+    var units = 4042, per = 11925601 / 3884, rev0 = 11925601, cash = 350545, INV = 698591 + 197123, SBC = 119543, WC = (885762 - 326424) / 11925601;
+    var out = {rev:[], ni:[], fcf:[]};
+    for (var t = 0; t < 2; t++){
+      var end = units + o[t] - c.x; per *= 1 + g[t];
+      var rev = (units + end) / 2 * per, pre = o[t] * c.pre;
+      var op = rev * (1 - cost / 100) - pre - c.imp, intr = c.y * (cash + INV), tax = (op + intr) * c.tax, ni = op + intr - tax;
+      var fcf = ni + rev * DA + SBC + (rev - rev0) * WC - (o[t] * c.cap + c.corp);
+      cash += fcf - c.buy; units = end; rev0 = rev;
+      out.rev.push(rev); out.ni.push(ni); out.fcf.push(fcf);
+      out.last = {rev:rev, ni:ni, food:c.food * q * rev, labor:c.labor * q * rev, rent:c.rent * q * rev, tax:tax, units:units, per:per, closed:2 * c.x};
+    }
+    return out;
+  }
   var cmg = document.getElementById('lab-cmg');
   if (cmg) {
-    var st = {s:'base', m:'rev'}, barsHost = document.getElementById('cmg-bars');
+    var st = {s:'base', m:'rev', own:false}, barsHost = document.getElementById('cmg-bars'), niV = NaN;
+    var c1 = document.getElementById('cmg-r1'), c2 = document.getElementById('cmg-r2'), c3 = document.getElementById('cmg-r3');
+    var BASE = cmgStart(CMG.c.base), BASENI = cmgRun(CMG.c.base, BASE.open, BASE.grow, BASE.cost).last.ni, NI25 = CMG.act.ni[2];
     var cols = CMG.years.map(function(y, i){
       var c = document.createElement('div'); c.className = 'bcol';
       c.innerHTML = '<span class="bval"></span><div class="bar ' + (i < 3 ? 'act' : 'fc') + '"></div>';
@@ -1530,35 +1570,60 @@ nav ul{margin-left:auto}
     var bx = document.createElement('div'); bx.className = 'bx'; bx.setAttribute('aria-hidden','true');
     bx.innerHTML = CMG.years.map(function(y){ return '<span>' + y + '</span>'; }).join('');
     barsHost.insertAdjacentElement('afterend', bx);
-    var kp = {}; cmg.querySelectorAll('.lkpi b').forEach(function(b){ kp[b.getAttribute('data-k')] = {el:b, v:NaN}; });
-    var dl = {}; cmg.querySelectorAll('.lkpi em').forEach(function(e){ dl[e.getAttribute('data-d')] = e; });
-    function delta(el, d, fmt){ el.className = ''; if (st.s === 'base') { el.textContent = 'Base case'; return; } el.textContent = sign(d) + fmt(Math.abs(d)) + ' vs. Base'; el.className = d >= 0 ? 'up' : 'dn'; }
+    var pct = function(v){ var r = Math.round(v * 10) / 10; return sign(r) + Math.abs(r) + '%'; };
+    var money = function(v){ return Math.abs(v) >= 999500 ? fmtB(Math.abs(v)) : '$' + fmtInt(Math.abs(v) / 1000) + 'M'; };
+    var cents = function(v){ return '$' + v.toFixed(2); };
+    function setCase(k){ var a = cmgStart(CMG.c[k]); st.s = k; st.own = false; c1.value = a.open; c2.value = a.grow; c3.value = a.cost.toFixed(1); }
     function render(){
-      var S = CMG.s[st.s], B = CMG.s.base, sc = CMG.color[st.s];
-      cmg.style.setProperty('--sc', sc);
-      var max = Math.max.apply(null, ['base','bull','bear'].map(function(k){ return Math.max.apply(null, CMG.s[k][st.m]); }));
-      S[st.m].forEach(function(v, i){ cols[i].querySelector('.bar').style.setProperty('--h', (v / max * 86).toFixed(2) + '%'); cols[i].querySelector('.bval').textContent = fmtB1(v); });
-      barsHost.setAttribute('aria-label', 'Chipotle ' + CMG.names[st.m] + ', ' + st.s + ' case: ' + S[st.m].map(function(v, i){ return CMG.years[i] + ' ' + fmtB(v); }).join(', '));
-      var tgt = {rev:S.rev[4], ni:S.ni[4], om:S.om, units:S.units}, f = {rev:fmtB, ni:fmtB, om:fmtPct1, units:fmtInt};
-      Object.keys(tgt).forEach(function(k){ tween(kp[k].el, kp[k].v, tgt[k], f[k]); kp[k].v = tgt[k]; });
-      delta(dl.rev, S.rev[4] - B.rev[4], function(x){ return '$' + fmtInt(x / 1000) + 'M'; });
-      delta(dl.ni, S.ni[4] - B.ni[4], function(x){ return '$' + fmtInt(x / 1000) + 'M'; });
-      delta(dl.om, S.om - B.om, function(x){ return (x * 100).toFixed(1) + ' pts'; });
-      delta(dl.units, S.units - B.units, fmtInt);
-      document.getElementById('cmg-drivers').innerHTML = S.drv.map(function(d){ return '<span class="chip">' + d + '</span>'; }).join('');
+      var c = CMG.c[st.s], open = +c1.value, grow = +c2.value, cost = +c3.value, x = cmgRun(c, open, grow, cost), L = x.last;
+      cmg.style.setProperty('--sc', CMG.color[st.s]);
+      cmg.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(!st.own && b.getAttribute('data-s') === st.s)); });
+      document.getElementById('cmg-o1').textContent = fmtInt(open);
+      document.getElementById('cmg-o2').textContent = Math.abs(grow) < 0.05 ? 'No change' : pct(grow);
+      document.getElementById('cmg-o3').textContent = cents(cost);
+      c1.setAttribute('aria-valuetext', open + ' restaurants'); c2.setAttribute('aria-valuetext', pct(grow) + ' compared with 2025'); c3.setAttribute('aria-valuetext', cents(cost));
+
+      document.getElementById('cmg-s2').innerHTML = 'Chipotle opens <strong>' + fmtInt(open) + '</strong> restaurants and closes ' + L.closed + ', so it ends 2027 with <strong>' + fmtInt(L.units) +
+        '</strong>. An average restaurant sells <strong>$' + (L.per / 1000).toFixed(2) + 'M</strong> a year' +
+        (Math.abs(grow) < 0.05 ? ', the same as in 2025' : ' (' + pct(Math.abs(grow)).slice(1) + (grow > 0 ? ' more' : ' less') + ' than in 2025)') + '. Total sales reach <strong>' + fmtB(L.rev) + '</strong>.';
+
+      var h = function(v){ return Math.round(v / L.rev * 10000) / 100; }, food = h(L.food), labor = h(L.labor), rent = h(L.rent), tax = h(L.tax), kept = h(L.ni);
+      var rows = [['Customers pay', 100, 'in'], ['Food, drinks & packaging', food, 'out'], ['Staff', labor, 'out'], ['Rent & building costs', rent, 'out'],
+                  ['Everything else (marketing, offices, new openings…)', 100 - food - labor - rent - tax - kept, 'out'], ['Income tax', tax, 'out']];
+      document.getElementById('cmg-s3').innerHTML = rows.map(function(r){
+        return '<span>' + r[0] + '</span><span class="' + r[2] + '">' + (r[2] === 'in' ? '+' : '−') + cents(r[1]) + '</span>';
+      }).join('') + '<span class="sep"></span>';
+      document.getElementById('cmg-s3r').textContent = 'Chipotle keeps ' + cents(kept) + ' as profit';
+
+      var d = L.ni - NI25, e = L.ni - BASENI, up = d >= 0, p = Math.round(Math.abs(d) / NI25 * 100);
+      document.getElementById('cmg-s4').innerHTML = 'Chipotle would make <strong>' + fmtB(L.ni) + '</strong> of profit in 2027. That is <strong>' + money(d) + (up ? ' more' : ' less') + '</strong> than in 2025' +
+        (Math.abs(e) >= 500 ? ', and ' + money(e) + (e > 0 ? ' more' : ' less') + ' than in the Expected case.' : '.');
+      var ni = document.getElementById('cmg-ni'), v = document.getElementById('cmg-verdict'), k = up ? 'ok' : 'neg';
+      tween(ni, niV, L.ni, fmtB, 400); niV = L.ni; ni.parentNode.className = 'irr ' + k; v.className = 'verdict ' + k;
+      v.textContent = p === 0 ? 'About the same profit as in 2025' : p + '% ' + (up ? 'more' : 'less') + ' profit than in 2025';
+
+      var vals = CMG.act[st.m].concat(x[st.m]), max = Math.max.apply(null, vals);
+      vals.forEach(function(v, i){ cols[i].querySelector('.bar').style.setProperty('--h', Math.max(0, v / max * 86).toFixed(2) + '%'); cols[i].querySelector('.bval').textContent = (v < 0 ? '−' : '') + fmtB(Math.abs(v)); });
+      barsHost.setAttribute('aria-label', 'Chipotle ' + {rev:'sales', ni:'profit', fcf:'spare cash'}[st.m] + ' by year: ' + vals.map(function(v, i){ return CMG.years[i] + ' ' + fmtB(v); }).join(', '));
+      document.getElementById('cmg-mnote').textContent = CMG.note[st.m];
+      document.getElementById('cmg-kept').textContent = (st.own ? 'This is your own version, built from “' + CMG.label[st.s] + '”. Tap a starting point to reset. ' : '') +
+        'The sliders change three things. Tax rate, closures, building costs and share buybacks stay as they are in “' + CMG.label[st.s] + '”. “Everything else” is after a little interest earned.';
     }
-    cmg.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ st.s = b.getAttribute('data-s'); cmg.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); render(); }); });
+    cmg.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ setCase(b.getAttribute('data-s')); render(); }); });
     cmg.querySelectorAll('.mchips button').forEach(function(b){ b.addEventListener('click', function(){ st.m = b.getAttribute('data-m'); cmg.querySelectorAll('.mchips button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); render(); }); });
-    render();
+    c1.addEventListener('input', function(){ st.own = true; render(); });
+    c2.addEventListener('input', function(){ c2.value = Math.round(+c2.value * 2) / 2; st.own = true; render(); });
+    c3.addEventListener('input', function(){ st.own = true; render(); });
+    setCase('base'); render();
 
     /* FY2025 variance bridge ($M) */
     var LO = 11000, HI = 12900, R = HI - LO;
     var steps = [
-      {l:'FY2025 budget', v:12753.6, t:'tot', n:'Budget built from management guidance: <b>$12,754M</b>, assuming +4.0% comparable sales and 330 openings.'},
-      {l:'More restaurants', v:6.6, t:'pos', n:'Volume: 3,884 average restaurants vs. 3,882 budgeted added about <b>$7M</b>. Openings were on plan (334 vs. 330).'},
-      {l:'Comparable sales', v:-699.4, t:'neg', n:'Comparable sales fell 1.7% against +4.0% budgeted, cutting about <b>$699M</b>. This is most of the miss.'},
-      {l:'Other per-restaurant', v:-135.3, t:'neg', n:'Other per-restaurant effects took about <b>$135M</b> more.'},
-      {l:'FY2025 actual', v:11925.6, t:'tot', n:'Actual revenue: <b>$11,926M</b>, $828M (6.5%) below budget. Operating margin still held within 30 bps of budget.'}
+      {l:'My 2025 target', v:12753.6, t:'tot', n:'My target was <b>$12.75B</b> in sales. It assumed 330 new restaurants and 4% more sales at restaurants that were already open.'},
+      {l:'More restaurants', v:6.6, t:'pos', n:'Chipotle opened 334 restaurants, 4 more than planned. That added about <b>$7M</b>, so slow openings were not the problem.'},
+      {l:'Existing ones sold less', v:-699.4, t:'neg', n:'This is the main reason. Sales at existing restaurants fell 1.7% instead of growing 4%, which cost about <b>$699M</b>.'},
+      {l:'Other reasons', v:-135.3, t:'neg', n:'About <b>$135M</b> more was lost to smaller things, such as new restaurants that were still building up customers.'},
+      {l:'Actual 2025 sales', v:11925.6, t:'tot', n:'Chipotle sold <b>$11.93B</b>, which is $828M less than my target. It kept costs under control, so it still made about $16 before interest and tax on every $100 of sales, close to the $16.50 I expected.'}
     ];
     var wf = document.getElementById('cmg-wf'), wfx = document.getElementById('cmg-wfx'), note = document.getElementById('cmg-wfnote'), run = 12753.6;
     wf.classList.add('pre');
@@ -1567,7 +1632,7 @@ nav ul{margin-left:auto}
       if (s.t === 'tot') { lo = LO; hi = s.v; } else { lo = Math.min(run, run + s.v); hi = Math.max(run, run + s.v); run += s.v; }
       var b = (lo - LO) / R * 100, h = (hi - lo) / R * 100;
       var col = document.createElement('button'); col.type = 'button'; col.className = 'wcol';
-      var val = s.t === 'tot' ? '$' + fmtInt(s.v) + 'M' : sign(s.v) + '$' + Math.round(Math.abs(s.v)) + 'M';
+      var val = s.t === 'tot' ? '$' + (s.v / 1000).toFixed(2) + 'B' : sign(s.v) + '$' + Math.round(Math.abs(s.v)) + 'M';
       col.setAttribute('aria-label', s.l + ': ' + val);
       var below = s.t === 'neg';
       col.innerHTML = '<span class="wbar ' + s.t + '" style="--b:' + b.toFixed(2) + '%;--h:' + h.toFixed(2) + '%;transition-delay:' + (i * 140) + 'ms"></span>' +
