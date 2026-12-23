@@ -268,6 +268,8 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spac
 .proj.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .proj.feature .cover{aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);display:flex;align-items:center;background:#0E0E10}
 .proj.feature .cover img{height:auto}
+.proj .cover picture{display:block;width:100%}
+@media (max-width:480px){#proj-chipotle .kpis{grid-template-columns:1fr}#proj-chipotle .kpi b{white-space:nowrap}}
 @media (max-width:860px){.proj.feature{display:flex}.proj.feature .cover{aspect-ratio:1200/630;border-right:0;border-bottom:1px solid var(--line)}}
 .star{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:rgba(14,14,16,.82);border:1px solid rgba(229,55,46,.5);color:#F0857C;backdrop-filter:blur(6px)}
 
@@ -874,17 +876,17 @@ nav ul{margin-left:auto}
     <div class="pgrid">
 
       <article class="card proj feature" id="proj-chipotle" style="--c:#E5372E">
-        <a class="cover" href="https://ajaaypatil0108.github.io/chipotle-fpa-model/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/chipotle.jpg" alt="Chipotle FP&amp;A case study cover" loading="lazy" width="1200" height="630"></a>
+        <a class="cover" href="https://ajaaypatil0108.github.io/chipotle-fpa-model/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:860px)" srcset="assets/img/chipotle.jpg?v=3" width="1200" height="630"><img src="assets/img/chipotle-tall.jpg" alt="Case study cover: Why did Chipotle sell less than expected in 2025? Answer: each restaurant sold less." loading="lazy" width="1600" height="1420"></picture></a>
         <span class="star">Featured</span>
         <div class="pbody">
           <div class="pmeta"><span class="kind">FP&amp;A model</span><span>Jun 2026 – Present</span></div>
-          <h3>Chipotle Mexican Grill (CMG): Integrated Three-Statement FP&amp;A Model &amp; Dashboard</h3>
-          <p>A driver-based model built by hand from Chipotle’s FY2025 Form 10-K, with a budget-vs-actual variance bridge, a 2026–2027 forecast, a one-switch Base / Bull / Bear scenario engine, a Power BI dashboard with 8 DAX measures and a written FP&amp;A memo.</p>
-          <p>The FY2025 miss came almost entirely from lower sales per restaurant, mainly comparable sales of −1.7% vs. +4.0% budgeted, not from openings (334 vs. 330).</p>
+          <h3>Chipotle Three-Statement Model: Why Did 2025 Sales Fall Short?</h3>
+          <p>In 2025, Chipotle sold $11.93B. That is $828M less than the target I set using its own forecast. New restaurants were not the problem: it opened 334, and I expected 330. The real reason is that restaurants already open sold 1.7% less than the year before. I expected them to sell 4% more.</p>
+          <p>To find out why, I built an Excel model by hand from Chipotle’s 2025 annual report (Form 10-K). It connects the company’s profit, its cash, and what it owns and owes. I can also switch between a bad, normal and good future to see what sales and profit could look like in 2027. The project also has a Power BI dashboard (8 DAX measures) and a written report (FP&amp;A memo).</p>
           <div class="kpis">
-            <div class="kpi"><b>−$828M</b><span>FY2025 revenue vs. budget (−6.5%)</span></div>
-            <div class="kpi"><b>16.2%</b><span>Operating margin, 27 bps below budget</span></div>
-            <div class="kpi"><b>$14.38B</b><span>2027E revenue, Base case</span></div>
+            <div class="kpi"><b>−$828M</b><span>2025 sales compared with my target (6.5% lower)</span></div>
+            <div class="kpi"><b>$16</b><span>Left from every $100 of sales after running costs (16.2% operating margin)</span></div>
+            <div class="kpi"><b>$14.38B</b><span>Sales I estimate for 2027 (Base case)</span></div>
           </div>
           <div class="plinks"><a class="go" href="https://ajaaypatil0108.github.io/chipotle-fpa-model/" target="_blank" rel="noopener">View case study</a><a href="https://github.com/ajaaypatil0108/chipotle-fpa-model" target="_blank" rel="noopener">GitHub repo</a></div>
         </div>
