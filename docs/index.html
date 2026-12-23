@@ -186,8 +186,13 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spac
 .g-bar.prog{background:linear-gradient(90deg,#5B8DEF,#A9C4FA);box-shadow:0 0 18px -2px rgba(91,141,239,.55)}
 .g-grid{position:absolute;top:0;bottom:0;left:244px;right:0;pointer-events:none}
 .g-grid span{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
-.g-grid .today{border-left:1.5px solid var(--text);opacity:.85}
-.g-grid .today em{position:absolute;top:-22px;left:-18px;font-style:normal;font-size:11px;font-weight:700;color:var(--text);background:var(--surf2);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.g-grid .today{border-left:0;width:0;top:-2px}
+.g-grid .today::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:linear-gradient(180deg,var(--amber),rgba(245,165,36,.15));box-shadow:0 0 10px rgba(245,165,36,.55)}
+.g-grid .today em{position:absolute;top:-24px;left:0;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:11px;font-weight:700;color:var(--text);background:var(--surf2);border:1px solid rgba(245,165,36,.45);padding:2px 8px;border-radius:999px}
+.g-grid .today.edge em{transform:translateX(-100%)}
+.g-grid .today em i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(245,165,36,.6)}
+.g-grid .today em time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.g-grid .today em i{animation:livePulse 1.8s ease-out infinite}@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(245,165,36,.6)}80%,100%{box-shadow:0 0 0 7px rgba(245,165,36,0)}}}
 .g-axis{display:grid;grid-template-columns:230px 1fr;gap:14px;margin-top:8px}
 .g-axis .ticks{position:relative;height:18px;font-size:12px;color:var(--muted)}
 .g-axis .ticks span{position:absolute;transform:translateX(6px)}
@@ -768,7 +773,7 @@ nav ul{margin-left:auto}
 
     <figure class="card chart" style="margin:0">
       <div class="chart-head">
-        <h3>Career timeline, January 2024 to December 2026</h3>
+        <h3>Career timeline, January 2024 to today</h3>
         <div class="legend">
           <span><i style="background:linear-gradient(90deg,#F5A524,#E8590C)"></i>Internships</span>
           <span><i style="background:linear-gradient(90deg,#3DBE8B,#8FE3C0)"></i>UT Dallas roles</span>
@@ -1231,10 +1236,12 @@ nav ul{margin-left:auto}
 
 <script>
 (function(){
-  const START = 2024, SPAN = 36;               // Jan 2024 .. Dec 2026, in months
+  const START = 2024;
   const m = (y, mo) => (y - START) * 12 + (mo - 1);
   const d = new Date();
-  const NOW = Math.min(SPAN, Math.max(m(2026,5)+1, m(d.getFullYear(), d.getMonth()+1) + d.getDate()/31));
+  const dim = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  const NOW = m(d.getFullYear(), d.getMonth()+1) + (d.getDate() - 1 + d.getHours()/24) / dim;   // the visitor's real date
+  const SPAN = Math.max(36, Math.ceil(NOW) + 2);   // the axis grows with the visitor's date, with room past "Today"
   const rows = [
     {t:"Tradeshala",            s2:"Capital Market Analyst Intern", href:"#exp-ts",   c:"int", a:m(2024,1),  b:m(2024,5)+1},
     {t:"EasyShiksha",           s2:"International Finance Intern",  href:"#exp-es",   c:"int", a:m(2024,5),  b:m(2024,7)+1},
@@ -1246,9 +1253,14 @@ nav ul{margin-left:auto}
   ];
   const host = document.getElementById("gantt");
   const grid = document.createElement("div"); grid.className = "g-grid";
-  [12,24].forEach(t => { const s=document.createElement("span"); s.style.left=(t/SPAN*100)+"%"; grid.appendChild(s); });
+  for (let t = 12; t < SPAN; t += 12) { const s=document.createElement("span"); s.style.left=(t/SPAN*100)+"%"; grid.appendChild(s); }
   const today = document.createElement("span"); today.className="today"; today.style.left=(NOW/SPAN*100)+"%";
-  today.innerHTML = "<em>Today</em>"; grid.appendChild(today);
+  if (NOW/SPAN > .9) today.classList.add("edge");
+  const iso = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  today.innerHTML = '<em><i aria-hidden="true"></i>Today <time></time></em>';
+  const tEl = today.querySelector("time"); tEl.setAttribute("datetime", iso);
+  tEl.textContent = d.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"});
+  grid.appendChild(today);
   host.appendChild(grid);
   rows.forEach((r,i) => {
     const row = document.createElement("div"); row.className = "g-row";
@@ -1261,7 +1273,7 @@ nav ul{margin-left:auto}
     t.appendChild(bar); row.appendChild(a); row.appendChild(t); host.appendChild(row);
   });
   const ticks = document.getElementById("ticks");
-  [2024,2025,2026].forEach((y,i) => { const s=document.createElement("span"); s.style.left=(i*12/SPAN*100)+"%"; s.textContent=y; ticks.appendChild(s); });
+  for (let i = 0; i*12 < SPAN - 1; i++) { const s=document.createElement("span"); s.style.left=(i*12/SPAN*100)+"%"; s.textContent=START+i; ticks.appendChild(s); }
   // grow the bars once, when the chart scrolls into view
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { host.classList.add("go"); io.disconnect(); } }); }, {threshold:.3});
