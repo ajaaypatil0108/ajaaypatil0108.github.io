@@ -495,6 +495,16 @@ nav ul{margin-left:auto}
 .sl{display:grid;gap:8px}
 .sl-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600}
 .sl-hint{display:block;margin-top:-4px;font-size:12px;color:var(--muted)}
+.story{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.story>li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surf2)}
+.story>li>b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.story p{margin:0;font-size:14.5px;line-height:1.55;color:var(--text2)}
+.story p strong{color:var(--text)}
+.mlist{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--text2)}
+.mlist .in{color:var(--green);font-weight:700}.mlist .out{color:#F07178;font-weight:600}
+.mlist .sep{grid-column:1/-1;border-top:1px dashed var(--line2);margin:4px 0 0}
+.story p.mres{margin-top:6px;font-weight:700}.story p.mres.neg{color:#F07178}.story p.mres.pos{color:var(--green)}
+.story .irr-row{margin-top:10px}
 .sl output{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .sl input{width:100%;accent-color:var(--c);height:22px;cursor:pointer}
 .hm-wrap{display:grid;gap:8px}
@@ -999,38 +1009,41 @@ nav ul{margin-left:auto}
       <article class="card lab" id="lab-dfw" style="--c:#2EC4A6">
         <div class="lab-head">
           <div>
-            <h3>Would this Fort Worth rental pay off?</h3>
-            <p>Buy a typical house in ZIP 76110 with 25% down, rent it out, and sell it after 10 years. Move the sliders to see the yearly return on your own cash. My goal is at least 8% a year. Uses November 2026 Zillow prices and rents.</p>
+            <h3>Should I buy this house to rent out?</h3>
+            <p>A real Fort Worth house (ZIP 76110), using November 2026 Zillow prices and rents. Move the 3 sliders, then read the story from top to bottom.</p>
           </div>
-          <div class="tabs" role="tablist" aria-label="DFW sensitivity tables">
-            <button type="button" role="tab" id="dfw-tab-a" aria-selected="true">Price &amp; mortgage rate</button>
-            <button type="button" role="tab" id="dfw-tab-b" aria-selected="false" tabindex="-1">Selling price &amp; rent increases</button>
-          </div>
-        </div>
-
-        <div class="irr-row">
-          <div class="irr"><b id="dfw-irr">3.3%</b><span>Yearly return on your cash over 10 years (levered IRR)</span></div>
-          <div class="verdict" id="dfw-verdict" aria-live="polite">Not worth it: under the 8% goal</div>
         </div>
 
         <div class="sliders">
           <label class="sl">
-            <span class="sl-top"><span id="dfw-l1">Price you pay</span><output id="dfw-o1">$207,677 (model)</output></span>
-            <input type="range" id="dfw-r1" min="0" max="5" step="1" value="3">
-            <small class="sl-hint" id="dfw-h1">Zillow’s typical value for the ZIP, or 5–15% above or below it</small>
+            <span class="sl-top"><span>House price</span><output id="dfw-o1">$208K</output></span>
+            <input type="range" id="dfw-r1" min="150000" max="400000" step="any" value="207677" aria-label="House price">
+            <small class="sl-hint">Typical home here: $208K</small>
           </label>
           <label class="sl">
-            <span class="sl-top"><span id="dfw-l2">Mortgage interest rate</span><output id="dfw-o2">7.0% (my model)</output></span>
-            <input type="range" id="dfw-r2" min="0" max="4" step="1" value="2">
-            <small class="sl-hint" id="dfw-h2">30-year fixed loan on 75% of the price</small>
+            <span class="sl-top"><span>Loan interest rate</span><output id="dfw-o2">7.00%</output></span>
+            <input type="range" id="dfw-r2" min="4" max="9" step="0.25" value="7" aria-label="Loan interest rate">
+            <small class="sl-hint">30-year mortgage rates are about 7% today</small>
+          </label>
+          <label class="sl">
+            <span class="sl-top"><span>Monthly rent</span><output id="dfw-o3">$1,723</output></span>
+            <input type="range" id="dfw-r3" min="1200" max="3200" step="any" value="1723.13" aria-label="Monthly rent">
+            <small class="sl-hint">Typical rent here: $1,723 a month</small>
           </label>
         </div>
 
-        <div class="hm-wrap">
-          <div class="hm" id="dfw-hm" role="grid" aria-label="Levered IRR sensitivity table"></div>
-          <div class="hm-legend"><span><i class="lg-neg"></i>Loses money</span><span><i class="lg-mid"></i>Makes money, but under 8%</span><span><i class="lg-ok"></i>Beats the 8% goal</span></div>
-        </div>
-        <p class="lab-foot">Tap any box to jump to it. Every number comes from the two sensitivity tables in my Excel model (November 2026 Zillow data). “n/m” means the loss is too large to show as a yearly return. <a href="https://ajaaypatil0108.github.io/dfw-rental-underwriting/" target="_blank" rel="noopener">Open the case study</a></p>
+        <ol class="story">
+          <li><b>1 · You buy</b><p id="dfw-s1"></p></li>
+          <li><b>2 · Every month (first year)</b><div class="mlist" id="dfw-s2"></div><p class="mres" id="dfw-s2r"></p></li>
+          <li><b>3 · After 10 years, you sell</b><p id="dfw-s3"></p></li>
+          <li><b>4 · The answer</b><p id="dfw-s4"></p>
+            <div class="irr-row">
+              <div class="irr"><b id="dfw-irr">3.3%</b><span>How much your money grows per year (levered IRR)</span></div>
+              <div class="verdict" id="dfw-verdict" aria-live="polite">Not worth it: under my 8% goal</div>
+            </div>
+          </li>
+        </ol>
+        <p class="lab-foot">Kept the same in every case: 25% down, 3% closing costs, rent and costs rise 3% a year, 5% empty time between tenants, 2.23% property tax, $2,000 a year insurance, and a sale in year 10 at a 5% cap rate with 7% selling costs. Same math as my Excel model. <a href="https://ajaaypatil0108.github.io/dfw-rental-underwriting/" target="_blank" rel="noopener">Open the case study</a></p>
       </article>
 
     </div>
@@ -1556,68 +1569,73 @@ nav ul{margin-left:auto}
     tabs(cmg.querySelector('.tabs'), function(i){ if (i === 1) growWf(); });
   }
 
-  /* ---------- DFW: sensitivity sliders + heat map ---------- */
+  /* ---------- DFW: simple story calculator (same math as the Excel model) ---------- */
   var dfw = document.getElementById('lab-dfw');
   if (dfw) {
-    var T = [
-      { name:'price', l1:'Price you pay', l2:'Mortgage interest rate', corner:'Price ↓  Rate →', h1:'Zillow’s typical value for the ZIP, or 5–15% above or below it', h2:'30-year fixed loan on 75% of the price',
-        rows:[176526,186909,197293,207677,218061,228445], rowPct:['−15%','−10%','−5%','model','+5%','+10%'],
-        cols:[0.05,0.06,0.07,0.08,0.09], br:3, bc:2,
-        rl:function(v){ return '$' + Math.round(v / 1000) + 'K'; }, ro:function(v, i){ return '$' + fmtInt(v) + (i === 3 ? ' (Zillow typical)' : ' (' + T[0].rowPct[i] + ')'); },
-        cl:function(v){ return (v * 100).toFixed(0) + '%'; }, co:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (my model)' : ''); },
-        z:[[0.1485,0.1331,0.1173,0.1012,0.0850],[0.1227,0.1064,0.0897,0.0727,0.0554],[0.0970,0.0796,0.0617,0.0434,0.0248],[0.0708,0.0521,0.0328,0.0128,-0.0075],[0.0438,0.0234,0.0021,-0.0200,-0.0428],[0.0152,-0.0075,-0.0314,-0.0565,-0.0827]] },
-      { name:'exit', l1:'Selling price in year 10 (exit cap rate)', l2:'Rent increase per year', corner:'Exit cap ↓  Rent rise →', h1:'Lower % = buyers pay more = higher selling price', h2:'How much rent goes up each year',
-        rows:[0.04,0.045,0.05,0.055,0.06,0.065], cols:[0.01,0.02,0.03,0.04,0.05], br:2, bc:2,
-        rl:function(v){ return (v * 100).toFixed(1) + '%'; }, ro:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (my model)' : ''); },
-        cl:function(v){ return (v * 100).toFixed(0) + '%'; }, co:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (my model)' : ''); },
-        z:[[-0.0254,0.0383,0.0849,0.1227,0.1550],[-0.0734,0.0057,0.0587,0.0999,0.1344],[-0.1345,-0.0288,0.0328,0.0782,0.1151],[-0.2333,-0.0673,0.0064,0.0570,0.0968],[null,-0.1138,-0.0212,0.0360,0.0791],[null,-0.1784,-0.0513,0.0147,0.0618]] }
-    ];
-    var TARGET = 0.08, cur = 0, r1 = document.getElementById('dfw-r1'), r2 = document.getElementById('dfw-r2');
-    var o1 = document.getElementById('dfw-o1'), o2 = document.getElementById('dfw-o2'), hm = document.getElementById('dfw-hm');
+    var TAX = 0.02227049, INS = 2000, G = 0.03, EXIT = 0.05, GOAL = 0.08, BOND = 0.049;
+    var r1 = document.getElementById('dfw-r1'), r2 = document.getElementById('dfw-r2'), r3 = document.getElementById('dfw-r3');
     var irrB = document.getElementById('dfw-irr'), irrBox = irrB.parentNode, verdict = document.getElementById('dfw-verdict'), irrV = 0.0328;
-    hm.setAttribute('role','group');
-    function cls(v){ return (v === null || v < 0) ? 'neg' : (v < TARGET ? 'mid' : 'ok'); }
-    function cellBg(v){
-      if (v === null) return 'rgba(229,72,77,.6)';
-      if (v < 0) return 'rgba(229,72,77,' + (0.22 + Math.min(1, -v / 0.12) * 0.4).toFixed(2) + ')';
-      if (v < TARGET) return 'rgba(245,165,36,' + (0.16 + (v / TARGET) * 0.34).toFixed(2) + ')';
-      return 'rgba(61,190,139,' + (0.38 + Math.min(1, (v - TARGET) / 0.06) * 0.3).toFixed(2) + ')';
+    var K = function(v){ return '$' + Math.round(v / 1000) + 'K'; }, D = function(v){ return '$' + fmtInt(v); };
+    function irrOf(c){
+      function npv(x){ var s = 0; for (var i = 0; i < c.length; i++) s += c[i] / Math.pow(1 + x, i); return s; }
+      for (var a = -0.99; a < 0.99; a += 0.01){
+        var b = a + 0.01;
+        if (npv(a) * npv(b) <= 0){ for (var k = 0; k < 80; k++){ var m = (a + b) / 2; if (npv(a) * npv(m) <= 0) b = m; else a = m; } return (a + b) / 2; }
+      }
+      return null;
     }
-    function txt(v){ return v === null ? 'n/m' : (v * 100).toFixed(1) + '%'; }
-    function build(){
-      var t = T[cur]; hm.innerHTML = '';
-      document.getElementById('dfw-l1').textContent = t.l1; document.getElementById('dfw-l2').textContent = t.l2;
-      document.getElementById('dfw-h1').textContent = t.h1; document.getElementById('dfw-h2').textContent = t.h2;
-      r1.max = t.rows.length - 1; r2.max = t.cols.length - 1; r1.value = t.br; r2.value = t.bc;
-      r1.setAttribute('aria-label', t.l1); r2.setAttribute('aria-label', t.l2);
-      var c0 = document.createElement('span'); c0.className = 'hh corner'; c0.textContent = t.corner; hm.appendChild(c0);
-      t.cols.forEach(function(c){ var h = document.createElement('span'); h.className = 'hh'; h.textContent = t.cl(c); hm.appendChild(h); });
-      t.rows.forEach(function(r, i){
-        var h = document.createElement('span'); h.className = 'hh rowh'; h.textContent = t.rl(r); hm.appendChild(h);
-        t.cols.forEach(function(c, j){
-          var v = t.z[i][j], b = document.createElement('button'); b.type = 'button';
-          b.className = 'hm-c' + (i === t.br && j === t.bc ? ' base' : ''); b.style.setProperty('--cell', cellBg(v)); b.textContent = txt(v);
-          b.setAttribute('data-i', i); b.setAttribute('data-j', j);
-          b.setAttribute('aria-label', t.l1 + ' ' + t.ro(r, i) + ', ' + t.l2.toLowerCase() + ' ' + t.co(c, j) + ': yearly return ' + txt(v));
-          b.addEventListener('click', function(){ r1.value = i; r2.value = j; update(); });
-          hm.appendChild(b);
-        });
-      });
-      update();
+    function run(P, rate, R){
+      var down = 0.25 * P, close = 0.03 * P, loan = P - down, r = rate / 12;
+      var pay = loan * r / (1 - Math.pow(1 + r, -360)), ds = 12 * pay;
+      var bal = loan * Math.pow(1 + r, 120) - pay * (Math.pow(1 + r, 120) - 1) / r;
+      var cf = [], noi = [];
+      for (var t = 0; t < 10; t++){
+        var gr = R * 12 * Math.pow(1 + G, t), egi = gr * 0.95;
+        var ox = TAX * P * Math.pow(1.03, t) + INS * Math.pow(1.03, t) + 0.08 * egi + 0.05 * gr + 0.05 * gr;
+        noi.push(egi - ox); cf.push(egi - ox - ds);
+      }
+      var sale = noi[9] * (1 + G) / EXIT, sellc = 0.07 * sale, net = sale - sellc - bal;
+      var lev = [-(down + close)].concat(cf.slice(0, 9)); lev.push(cf[9] + net);
+      var putIn = down + close, back = 0;
+      cf.forEach(function(v){ if (v < 0) putIn -= v; else back += v; });
+      if (net >= 0) back += net; else putIn -= net;
+      return { down: down, close: close, loan: loan, pay: pay, cf: cf, sale: sale, sellc: sellc, bal: bal, net: net,
+               rent10: R * Math.pow(1 + G, 9), putIn: putIn, back: back, irr: irrOf(lev),
+               m: { rent: R, vac: 0.05 * R, tax: TAX * P / 12, ins: INS / 12, upkeep: (0.08 * 0.95 * R + 0.10 * R) } };
     }
     function update(){
-      var t = T[cur], i = +r1.value, j = +r2.value, v = t.z[i][j], k = cls(v);
-      o1.textContent = t.ro(t.rows[i], i); o2.textContent = t.co(t.cols[j], j);
-      r1.setAttribute('aria-valuetext', o1.textContent); r2.setAttribute('aria-valuetext', o2.textContent);
-      hm.querySelectorAll('.hm-c').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-i') === i && +b.getAttribute('data-j') === j)); });
+      var P = +r1.value, rate = +r2.value / 100, R = +r3.value, x = run(P, rate, R), m = x.m;
+      document.getElementById('dfw-o1').textContent = K(P);
+      document.getElementById('dfw-o2').textContent = (+r2.value).toFixed(2) + '%';
+      document.getElementById('dfw-o3').textContent = D(R);
+      r1.setAttribute('aria-valuetext', D(P)); r2.setAttribute('aria-valuetext', (+r2.value).toFixed(2) + '%'); r3.setAttribute('aria-valuetext', D(R) + ' a month');
+      document.getElementById('dfw-s1').innerHTML = 'You buy a house for <strong>' + K(P) + '</strong>. You pay <strong>' + K(x.down + x.close) +
+        '</strong> up front (25% down + closing costs), and the bank lends you <strong>' + K(x.loan) + '</strong>.';
+      var rows = [['Rent you collect', m.rent, 'in'], ['Loan payment', x.pay, 'out'], ['Property tax', m.tax, 'out'], ['Insurance', m.ins, 'out'],
+                  ['Repairs, upkeep & property manager', m.upkeep, 'out'], ['Empty months between tenants', m.vac, 'out']];
+      document.getElementById('dfw-s2').innerHTML = rows.map(function(rw){
+        return '<span>' + rw[0] + '</span><span class="' + rw[2] + '">' + (rw[2] === 'in' ? '+' : '−') + D(rw[1]) + '</span>';
+      }).join('') + '<span class="sep"></span>';
+      var mon = x.cf[0] / 12, s2r = document.getElementById('dfw-s2r');
+      s2r.className = 'mres ' + (mon < 0 ? 'neg' : 'pos');
+      s2r.textContent = mon < 0 ? 'You lose ' + D(-mon) + ' every month (you pay it from your pocket)' : 'You keep ' + D(mon) + ' every month';
+      document.getElementById('dfw-s3').innerHTML = 'Rent has grown to <strong>' + D(x.rent10) + '</strong> a month. You sell the house for <strong>' + K(x.sale) +
+        '</strong>. After paying off the loan (' + K(x.bal) + ') and selling costs (' + K(x.sellc) + '), ' +
+        (x.net >= 0 ? 'you walk away with <strong>' + K(x.net) + '</strong>.' : 'you still owe <strong>' + K(-x.net) + '</strong>.');
+      var profit = x.back - x.putIn;
+      document.getElementById('dfw-s4').innerHTML = 'In total you put in <strong>' + K(x.putIn) + '</strong> (up front + monthly losses) and get back <strong>' + K(x.back) +
+        '</strong>. ' + (profit >= 0 ? 'That is a profit of <strong>' + K(profit) + '</strong> over 10 years.' : 'That is a <strong>loss of ' + K(-profit) + '</strong> over 10 years.');
+      var v = x.irr, k = (v === null || v < 0) ? 'neg' : (v < GOAL ? 'mid' : 'ok');
       irrBox.className = 'irr ' + k;
-      if (v === null) irrB.textContent = 'n/m'; else { tween(irrB, irrV, v, function(x){ return (x * 100).toFixed(1) + '%'; }, 450); irrV = v; }
+      if (v === null) irrB.textContent = 'Loss'; else { tween(irrB, irrV, v, function(z){ return (z * 100).toFixed(1) + '%'; }, 400); irrV = v; }
       verdict.className = 'verdict ' + k;
-      verdict.textContent = k === 'ok' ? 'Worth it: beats the 8% goal' : (k === 'mid' ? 'Not worth it: under the 8% goal' : 'Loses money: don’t buy');
+      verdict.textContent = k === 'ok' ? 'Worth it: beats my 8% goal' : (k === 'neg' ? 'Don’t buy: you lose money' :
+        (v < BOND ? 'Not worth it: a safe government bond pays about 4.9%' : 'Not worth it: under my 8% goal'));
     }
-    r1.addEventListener('input', update); r2.addEventListener('input', update);
-    tabs(dfw.querySelector('.tabs'), function(i){ cur = i; build(); });
-    build();
+    r1.addEventListener('input', function(){ r1.value = Math.round(+r1.value / 1000) * 1000; update(); });
+    r3.addEventListener('input', function(){ r3.value = Math.round(+r3.value / 25) * 25; update(); });
+    r2.addEventListener('input', update);
+    update();
   }
 
   /* ---------- timeline: tooltips + click to open ---------- */
