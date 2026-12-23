@@ -494,6 +494,7 @@ nav ul{margin-left:auto}
 .sliders{display:grid;gap:14px}
 .sl{display:grid;gap:8px}
 .sl-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600}
+.sl-hint{display:block;margin-top:-4px;font-size:12px;color:var(--muted)}
 .sl output{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .sl input{width:100%;accent-color:var(--c);height:22px;cursor:pointer}
 .hm-wrap{display:grid;gap:8px}
@@ -702,7 +703,7 @@ nav ul{margin-left:auto}
         </a>
         <a href="https://ajaaypatil0108.github.io/dfw-rental-underwriting/" target="_blank" rel="noopener" style="--c:#2EC4A6">
           <b>DFW rental underwriting model</b>
-          <span>Screened 166 ZIP codes and recommended a disciplined pass at a 7% mortgage (1.1% levered IRR).</span>
+          <span>Screens 166 ZIP codes on live Zillow data and recommends a disciplined pass at a 7% mortgage (3.3% levered IRR, Nov 2026).</span>
         </a>
       </div>
       <h3 class="q-sub">Looking for</h3>
@@ -882,12 +883,12 @@ nav ul{margin-left:auto}
       <article class="card proj" id="proj-dfw" style="--c:#2EC4A6">
         <a class="cover" href="https://ajaaypatil0108.github.io/dfw-rental-underwriting/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/dfw.jpg" alt="DFW rental underwriting case study cover" loading="lazy" width="1200" height="630"></a>
         <div class="pbody">
-          <div class="pmeta"><span class="kind">Real-estate underwriting</span><span>Jul 2026 – Aug 2026</span></div>
+          <div class="pmeta"><span class="kind">Real-estate underwriting</span><span>Jul 2026 – Aug 2026 | Updated Dec 2026</span></div>
           <h3>DFW Rental Underwriting Model: Single-Family Rental Screen &amp; 10-Year Pro Forma</h3>
-          <p>Ranks 166 DFW ZIP codes on rental yield and rent growth, then underwrites 76110 Fort Worth over a 10-year hold at a 7% mortgage. The verdict is a disciplined pass: negative leverage and a DSCR under 1.0 every year.</p>
+          <p>Ranks 166 DFW ZIP codes on rental yield and rent growth, then underwrites 76110 Fort Worth over a 10-year hold at a 7% mortgage. Now dynamic: Power Query pulls Zillow’s latest home values and rents with one click (Zillow updates monthly), and a ZIP dropdown re-runs the pro forma for any screened ZIP. On November 2026 data the verdict is still a disciplined pass: negative leverage and a DSCR under 1.0 every year.</p>
           <div class="kpis">
-            <div class="kpi"><b>1.1%</b><span>Levered IRR vs. 5.0% unlevered</span></div>
-            <div class="kpi"><b>0.71</b><span>DSCR, Year 1 (0.93 by Year 10)</span></div>
+            <div class="kpi"><b>3.3%</b><span>Levered IRR vs. 5.7% unlevered</span></div>
+            <div class="kpi"><b>0.75</b><span>DSCR, Year 1 (0.98 by Year 10)</span></div>
             <div class="kpi"><b>166</b><span>DFW ZIPs ranked</span></div>
           </div>
           <div class="plinks"><a class="go" href="https://ajaaypatil0108.github.io/dfw-rental-underwriting/" target="_blank" rel="noopener">View case study</a><a href="https://github.com/ajaaypatil0108/dfw-rental-underwriting" target="_blank" rel="noopener">GitHub repo</a></div>
@@ -998,36 +999,38 @@ nav ul{margin-left:auto}
       <article class="card lab" id="lab-dfw" style="--c:#2EC4A6">
         <div class="lab-head">
           <div>
-            <h3>DFW rental underwriting</h3>
-            <p>Change the inputs to see when this Fort Worth rental (ZIP 76110) would actually earn its keep.</p>
+            <h3>Would this Fort Worth rental pay off?</h3>
+            <p>Buy a typical house in ZIP 76110 with 25% down, rent it out, and sell it after 10 years. Move the sliders to see the yearly return on your own cash. My goal is at least 8% a year. Uses November 2026 Zillow prices and rents.</p>
           </div>
           <div class="tabs" role="tablist" aria-label="DFW sensitivity tables">
-            <button type="button" role="tab" id="dfw-tab-a" aria-selected="true">Price × rate</button>
-            <button type="button" role="tab" id="dfw-tab-b" aria-selected="false" tabindex="-1">Exit cap × rent growth</button>
+            <button type="button" role="tab" id="dfw-tab-a" aria-selected="true">Price &amp; mortgage rate</button>
+            <button type="button" role="tab" id="dfw-tab-b" aria-selected="false" tabindex="-1">Selling price &amp; rent increases</button>
           </div>
         </div>
 
         <div class="irr-row">
-          <div class="irr"><b id="dfw-irr">1.1%</b><span>Levered IRR, 10-year hold</span></div>
-          <div class="verdict" id="dfw-verdict" aria-live="polite">Below the 8% target: pass</div>
+          <div class="irr"><b id="dfw-irr">3.3%</b><span>Yearly return on your cash over 10 years (levered IRR)</span></div>
+          <div class="verdict" id="dfw-verdict" aria-live="polite">Not worth it: under the 8% goal</div>
         </div>
 
         <div class="sliders">
           <label class="sl">
-            <span class="sl-top"><span id="dfw-l1">Purchase price</span><output id="dfw-o1">$217,756 (model)</output></span>
+            <span class="sl-top"><span id="dfw-l1">Price you pay</span><output id="dfw-o1">$207,677 (model)</output></span>
             <input type="range" id="dfw-r1" min="0" max="5" step="1" value="3">
+            <small class="sl-hint" id="dfw-h1">Zillow’s typical value for the ZIP, or 5–15% above or below it</small>
           </label>
           <label class="sl">
-            <span class="sl-top"><span id="dfw-l2">Mortgage rate</span><output id="dfw-o2">7.0% (model)</output></span>
+            <span class="sl-top"><span id="dfw-l2">Mortgage interest rate</span><output id="dfw-o2">7.0% (my model)</output></span>
             <input type="range" id="dfw-r2" min="0" max="4" step="1" value="2">
+            <small class="sl-hint" id="dfw-h2">30-year fixed loan on 75% of the price</small>
           </label>
         </div>
 
         <div class="hm-wrap">
           <div class="hm" id="dfw-hm" role="grid" aria-label="Levered IRR sensitivity table"></div>
-          <div class="hm-legend"><span><i class="lg-neg"></i>Loses money</span><span><i class="lg-mid"></i>Below 8%</span><span><i class="lg-ok"></i>Clears 8%</span></div>
+          <div class="hm-legend"><span><i class="lg-neg"></i>Loses money</span><span><i class="lg-mid"></i>Makes money, but under 8%</span><span><i class="lg-ok"></i>Beats the 8% goal</span></div>
         </div>
-        <p class="lab-foot">Levered IRR with 25% down, from the model’s two Excel Data Tables. n/m means the IRR can’t be computed. <a href="https://ajaaypatil0108.github.io/dfw-rental-underwriting/" target="_blank" rel="noopener">Open the case study</a></p>
+        <p class="lab-foot">Tap any box to jump to it. Every number comes from the two sensitivity tables in my Excel model (November 2026 Zillow data). “n/m” means the loss is too large to show as a yearly return. <a href="https://ajaaypatil0108.github.io/dfw-rental-underwriting/" target="_blank" rel="noopener">Open the case study</a></p>
       </article>
 
     </div>
@@ -1557,21 +1560,21 @@ nav ul{margin-left:auto}
   var dfw = document.getElementById('lab-dfw');
   if (dfw) {
     var T = [
-      { name:'price', l1:'Purchase price', l2:'Mortgage rate', corner:'Price \\ Rate',
-        rows:[185093,195980,206868,217756,228644,239532], rowPct:['−15%','−10%','−5%','model','+5%','+10%'],
+      { name:'price', l1:'Price you pay', l2:'Mortgage interest rate', corner:'Price ↓  Rate →', h1:'Zillow’s typical value for the ZIP, or 5–15% above or below it', h2:'30-year fixed loan on 75% of the price',
+        rows:[176526,186909,197293,207677,218061,228445], rowPct:['−15%','−10%','−5%','model','+5%','+10%'],
         cols:[0.05,0.06,0.07,0.08,0.09], br:3, bc:2,
-        rl:function(v){ return '$' + Math.round(v / 1000) + 'K'; }, ro:function(v, i){ return '$' + fmtInt(v) + (i === 3 ? ' (model)' : ' (' + T[0].rowPct[i] + ')'); },
-        cl:function(v){ return (v * 100).toFixed(0) + '%'; }, co:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (model)' : ''); },
-        z:[[0.1327,0.1168,0.1005,0.0838,0.0669],[0.1060,0.0891,0.0716,0.0538,0.0357],[0.0791,0.0608,0.0420,0.0226,0.0028],[0.0513,0.0314,0.0107,-0.0107,-0.0327],[0.0221,0.0001,-0.0232,-0.0475,-0.0727],[-0.0094,-0.0346,-0.0614,-0.0900,-0.1203]] },
-      { name:'exit', l1:'Exit cap rate', l2:'Annual rent growth', corner:'Exit cap \\ Rent',
+        rl:function(v){ return '$' + Math.round(v / 1000) + 'K'; }, ro:function(v, i){ return '$' + fmtInt(v) + (i === 3 ? ' (Zillow typical)' : ' (' + T[0].rowPct[i] + ')'); },
+        cl:function(v){ return (v * 100).toFixed(0) + '%'; }, co:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (my model)' : ''); },
+        z:[[0.1485,0.1331,0.1173,0.1012,0.0850],[0.1227,0.1064,0.0897,0.0727,0.0554],[0.0970,0.0796,0.0617,0.0434,0.0248],[0.0708,0.0521,0.0328,0.0128,-0.0075],[0.0438,0.0234,0.0021,-0.0200,-0.0428],[0.0152,-0.0075,-0.0314,-0.0565,-0.0827]] },
+      { name:'exit', l1:'Selling price in year 10 (exit cap rate)', l2:'Rent increase per year', corner:'Exit cap ↓  Rent rise →', h1:'Lower % = buyers pay more = higher selling price', h2:'How much rent goes up each year',
         rows:[0.04,0.045,0.05,0.055,0.06,0.065], cols:[0.01,0.02,0.03,0.04,0.05], br:2, bc:2,
-        rl:function(v){ return (v * 100).toFixed(1) + '%'; }, ro:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (model)' : ''); },
-        cl:function(v){ return (v * 100).toFixed(0) + '%'; }, co:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (model)' : ''); },
-        z:[[-0.0570,0.0163,0.0671,0.1072,0.1411],[-0.1164,-0.0200,0.0390,0.0833,0.1197],[-0.2051,-0.0600,0.0107,0.0602,0.0995],[null,-0.1076,-0.0187,0.0375,0.0802],[null,-0.1724,-0.0507,0.0145,0.0614],[null,-0.2946,-0.0871,-0.0092,0.0428]] }
+        rl:function(v){ return (v * 100).toFixed(1) + '%'; }, ro:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (my model)' : ''); },
+        cl:function(v){ return (v * 100).toFixed(0) + '%'; }, co:function(v, i){ return (v * 100).toFixed(1) + '%' + (i === 2 ? ' (my model)' : ''); },
+        z:[[-0.0254,0.0383,0.0849,0.1227,0.1550],[-0.0734,0.0057,0.0587,0.0999,0.1344],[-0.1345,-0.0288,0.0328,0.0782,0.1151],[-0.2333,-0.0673,0.0064,0.0570,0.0968],[null,-0.1138,-0.0212,0.0360,0.0791],[null,-0.1784,-0.0513,0.0147,0.0618]] }
     ];
     var TARGET = 0.08, cur = 0, r1 = document.getElementById('dfw-r1'), r2 = document.getElementById('dfw-r2');
     var o1 = document.getElementById('dfw-o1'), o2 = document.getElementById('dfw-o2'), hm = document.getElementById('dfw-hm');
-    var irrB = document.getElementById('dfw-irr'), irrBox = irrB.parentNode, verdict = document.getElementById('dfw-verdict'), irrV = 0.0107;
+    var irrB = document.getElementById('dfw-irr'), irrBox = irrB.parentNode, verdict = document.getElementById('dfw-verdict'), irrV = 0.0328;
     hm.setAttribute('role','group');
     function cls(v){ return (v === null || v < 0) ? 'neg' : (v < TARGET ? 'mid' : 'ok'); }
     function cellBg(v){
@@ -1584,6 +1587,7 @@ nav ul{margin-left:auto}
     function build(){
       var t = T[cur]; hm.innerHTML = '';
       document.getElementById('dfw-l1').textContent = t.l1; document.getElementById('dfw-l2').textContent = t.l2;
+      document.getElementById('dfw-h1').textContent = t.h1; document.getElementById('dfw-h2').textContent = t.h2;
       r1.max = t.rows.length - 1; r2.max = t.cols.length - 1; r1.value = t.br; r2.value = t.bc;
       r1.setAttribute('aria-label', t.l1); r2.setAttribute('aria-label', t.l2);
       var c0 = document.createElement('span'); c0.className = 'hh corner'; c0.textContent = t.corner; hm.appendChild(c0);
@@ -1594,7 +1598,7 @@ nav ul{margin-left:auto}
           var v = t.z[i][j], b = document.createElement('button'); b.type = 'button';
           b.className = 'hm-c' + (i === t.br && j === t.bc ? ' base' : ''); b.style.setProperty('--cell', cellBg(v)); b.textContent = txt(v);
           b.setAttribute('data-i', i); b.setAttribute('data-j', j);
-          b.setAttribute('aria-label', t.l1 + ' ' + t.ro(r, i) + ', ' + t.l2.toLowerCase() + ' ' + t.co(c, j) + ': levered IRR ' + txt(v));
+          b.setAttribute('aria-label', t.l1 + ' ' + t.ro(r, i) + ', ' + t.l2.toLowerCase() + ' ' + t.co(c, j) + ': yearly return ' + txt(v));
           b.addEventListener('click', function(){ r1.value = i; r2.value = j; update(); });
           hm.appendChild(b);
         });
@@ -1609,7 +1613,7 @@ nav ul{margin-left:auto}
       irrBox.className = 'irr ' + k;
       if (v === null) irrB.textContent = 'n/m'; else { tween(irrB, irrV, v, function(x){ return (x * 100).toFixed(1) + '%'; }, 450); irrV = v; }
       verdict.className = 'verdict ' + k;
-      verdict.textContent = k === 'ok' ? 'Clears the 8% target' : (k === 'mid' ? 'Below the 8% target: pass' : 'Loses money: pass');
+      verdict.textContent = k === 'ok' ? 'Worth it: beats the 8% goal' : (k === 'mid' ? 'Not worth it: under the 8% goal' : 'Loses money: don’t buy');
     }
     r1.addEventListener('input', update); r2.addEventListener('input', update);
     tabs(dfw.querySelector('.tabs'), function(i){ cur = i; build(); });
